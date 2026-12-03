@@ -8,7 +8,7 @@ test('amazon search', async({page})=>{
     await page.screenshot({path: './screenshot/amazon.png'})
     /*
     ./screenshot/amazon.png   means in root level save in screenshot folder 
-    this screenshot will save locally , but while configuring in config.js it will only save in report and in local.
+    this screenshot will save locally , but while configuring in config.js it will only save in report // and in local.
     1) local - code in script
     2) report - config in config.js
 
