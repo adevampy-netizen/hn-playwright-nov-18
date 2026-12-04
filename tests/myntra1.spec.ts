@@ -161,7 +161,7 @@ test ('All products with and without discount', async({page})=>{
     console.log('min value :', min_value1);
     const brandname = page.locator(`//li[@class="product-base"]//div[@class="product-price"]//span[((not(@class) and text()) or @class="product-discountedPrice") and normalize-space() = 'Rs. ${min_value1}']/ancestor::div[@class="product-productMetaInfo"]/h3[@class="product-brand"]`);
     const product_brandName = await brandname.textContent();
-    console.log(product_brandName);
+    console.log('xxx', product_brandName);
 })
 
 // test ('All products with and without discount1', async({page})=>{

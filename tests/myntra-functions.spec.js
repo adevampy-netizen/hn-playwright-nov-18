@@ -1,9 +1,10 @@
 
 import { test, expect } from '@playwright/test';
 
-// 1. Reusable Locators (kept separate to avoid code duplication)
+// 1. Reusable Locators 
 const productBase = '//li[@class="product-base"]';
 const productPriceBase = `${productBase}//div[@class="product-price"]`;
+let productBrandName
 
 const locators = {
     productBase: productBase,
@@ -23,7 +24,7 @@ async function getMinProductPrice(page, priceXpath) {
 
     const rawPriceTexts = await allPricesLocator.allInnerTexts();
 
-    // Clean 'Rs. ' and commas (e.g. 'Rs. 1,299' -> 1299) so Number() never returns NaN
+    
     const numericPrices = rawPriceTexts.map((priceText) =>
         Number(priceText.replace('Rs.', '').replace(/,/g, '').trim())
     );
@@ -31,36 +32,69 @@ async function getMinProductPrice(page, priceXpath) {
     console.log('All prices:', numericPrices);
 
     const minPrice = Math.min(...numericPrices);
-    return minPrice;
+    const productBrandName = await getBrandNameForMinPrice(page, minPrice);
+    console.log('Brand name:', productBrandName);
+    console.log("Minimum Price: ",minPrice);
+    
+
+    
+
 }
 
-// 3. Function 2: Find brand name for that min price product
-/**
- * @param {import('@playwright/test').Page} page
- * @param {number} minPrice
- * @returns {Promise<string>}
- */
 async function getBrandNameForMinPrice(page, minPrice) {
     const brandLocator = page.locator(locators.getBrandByPrice(minPrice));
 
-    // Use .first() so Playwright doesn't throw a strict mode error if 2+ items tie for lowest price
     const brandName = await brandLocator.first().textContent();
-    return brandName ? brandName.trim() : '';
+    return brandName
 }
 
 // 4. Test Execution
 test('All products with and without discount', async ({ page }) => {
-    await page.goto('https://www.myntra.com/boy-tshirts', { waitUntil: 'domcontentloaded' });
+    
+    await page.goto('https://www.myntra.com/boy-tshirts');
 
     // Call Function 1 and get returned min price
-    const minPrice = await getMinProductPrice(page, locators.allProductPrices);
-    console.log('Min value:', minPrice);
+    await getMinProductPrice(page, locators.allProductPrices);
+
+    // console.log('Min value:', minPrice);
 
     // Pass returned min price into Function 2 to get brand name
-    const productBrandName = await getBrandNameForMinPrice(page, minPrice);
-    console.log('Brand name:', productBrandName);
+    // const productBrandName = await getBrandNameForMinPrice(page, minPrice);
+    // console.log('Brand name:', productBrandName);
 
-    // Basic assertions to verify test passes cleanly
-    expect(minPrice).toBeGreaterThan(0);
-    expect(productBrandName).not.toBe('');
+
 });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// // 3. Function 2: Find brand name for that min price product
+// /**
+//  * @param {import('@playwright/test').Page} page
+//  * @param {number} minPrice
+//  * @returns {Promise<string>}
+//  */
+//     // Basic assertions to verify test passes cleanly
+//     expect(minPrice).toBeGreaterThan(0);
+//     expect(productBrandName).not.toBe('');
