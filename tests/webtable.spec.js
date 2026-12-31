@@ -59,3 +59,43 @@ for (let j = 0; j < count; j ++){
 }
 
 })
+
+
+// How Playwright injects { page } under the hood using object destructuring
+// create your own reusable custom fixtures with test.extend()   ###imp
+// promise is object placeholder -> for async browser actions -> return pending, resolved(success) or rejected(fail) 
+// page is a resuable fixture in playwright test method
+
+test ('webtables test1 passed', async({page})=>{
+    await page.goto('https://demoqa.com/webtables');
+    // const rows = page.locator('//table//tbody//tr')
+   const rows = await page.locator('//table//tbody//tr').all();
+
+    // for (let r of rows){
+    //     console.log(await r.allTextContents())
+    // }
+
+    for (let r of rows){
+        let fName = await r.locator('//td').nth(0).textContent();
+        if (fName === 'Kierra'){
+            console.log(await r.allTextContents())
+
+        }
+
+    }
+
+//     for (let i =0 ;i <3; i++ ){
+//         console.log(await rows.nth(i).locator('//td').first().textContent())
+//     }
+//  worked
+//  Cierra
+// Alden
+// Kierra
+
+})
+
+
+
+
+
+

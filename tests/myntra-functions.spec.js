@@ -1,4 +1,10 @@
 
+//variable, function = camelCase
+
+//class = Pascal case
+
+
+
 import { test, expect } from '@playwright/test';
 
 // 1. Reusable Locators 
@@ -14,31 +20,27 @@ const locators = {
 };
 
 
-async function getMinProductPrice(page, priceXpath) {
+async function getMinProductPrice(page, priceXpath) {  //parameter
     // Wait for product cards to load before counting
     await page.locator(locators.productBase).first().waitFor({ state: 'visible' });
 
-    const allPricesLocator = page.locator(priceXpath);
-    const productCount = await allPricesLocator.count();
+    const allPricesLocator = page.locator(priceXpath);  // 50 prd (dis + non dis)
+    const productCount = await allPricesLocator.count(); // 50
     console.log('Count of products:', productCount);
 
-    const rawPriceTexts = await allPricesLocator.allInnerTexts();
+    const rawPriceTexts = await allPricesLocator.allInnerTexts();  //rs
 
     
     const numericPrices = rawPriceTexts.map((priceText) =>
-        Number(priceText.replace('Rs.', '').replace(/,/g, '').trim())
+        Number(priceText.replace('Rs.', '').replace(/,/g, '').trim())  //  regex / /g global ah we are removing comma 
     );
 
     console.log('All prices:', numericPrices);
 
-    const minPrice = Math.min(...numericPrices);
+    const minPrice = Math.min(...numericPrices);   // 255
     const productBrandName = await getBrandNameForMinPrice(page, minPrice);
     console.log('Brand name:', productBrandName);
     console.log("Minimum Price: ",minPrice);
-    
-
-    
-
 }
 
 async function getBrandNameForMinPrice(page, minPrice) {
@@ -54,7 +56,7 @@ test('All products with and without discount', async ({ page }) => {
     await page.goto('https://www.myntra.com/boy-tshirts');
 
     // Call Function 1 and get returned min price
-    await getMinProductPrice(page, locators.allProductPrices);
+    await getMinProductPrice(page, locators.allProductPrices);  //arguments
 
     // console.log('Min value:', minPrice);
 
